@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tablet Defect Detection Video</title>
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* Using Inter font */
+body {
+font-family: 'Inter', sans-serif;
+}
+
+/* --- Scene Container --- */
+/* A "stage" to hold all scenes. We'll show one at a time. */
+.scene-container {
+width: 100%;
+max-width: 960px; /* 16:9 aspect ratio */
+height: 540px; /* 16:9 aspect ratio */
+position: relative;
+overflow: hidden;
+border: 1px solid #374151;
+border-radius: 0.5rem;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.scene {
+position: absolute;
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transition: opacity 0.8s ease-in-out;
+/* Start all scenes hidden */
+visibility: hidden;
+}
+
+.scene.active {
+opacity: 1;
+visibility: visible;
+}
+
+/* --- Individual Element Animations --- */
+
+/* Typewriter effect for Scene 1 */
+@keyframes typewriter {
+from { width: 0; }
+to { width: 100%; }
+}
+@keyframes blinkCaret {
+from, to { border-color: transparent; }
+50% { border-color: white; }
+}
+.typewriter h1 {
+overflow: hidden;
+border-right: .15em solid white;
+white-space: nowrap;
+margin: 0 auto;
+animation:
+typewriter 2.5s steps(30, end) forwards,
+blinkCaret .75s step-end infinite;
+}
+
+/* Pop effect */
+@keyframes popIn {
+0% { transform: scale(0.5); opacity: 0; }
+80% { transform: scale(1.05); opacity: 1; }
+100% { transform: scale(1); opacity: 1; }
+}
+.pop {
+animation: popIn 0.5s ease-out forwards;
+}
+
+/* Drift effect */
+@keyframes driftUp {
+from { transform: translateY(50px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+.drift {
+animation: driftUp 0.8s ease-out forwards;
+}
+
+/* Fade in effect */
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+.fade-in {
+animation: fadeIn 1s ease-out forwards;
+}
+
+/* Conveyor belt tablet movement */
+@keyframes moveTablet {
+from { transform: translateX(-150px); }
+to { transform: translateX(980px); }
+}
+.conveyor-tablet {
+animation: moveTablet 5s linear infinite;
+position: absolute;
+}
+
+/* Scanner line pulse */
+@keyframes pulse-green {
+0%, 100% { box-shadow: 0 0 10px 2px #34d399; }
+50% { box-shadow: 0 0 25px 8px #34d399; }
+}
+@keyframes pulse-red {
+0%, 100% { box-shadow: 0 0 10px 2px #ef4444; }
+50% { box-shadow: 0 0 25px 8px #ef4444; }
+}
+
+/* --- SVG Icons for Tablets --- */
+.tablet-svg {
+width: 80px;
+height: 120px;
+}
+.tablet-svg .body { fill: #e5e7eb; stroke: #9ca3af; stroke-width: 4; }
+.tablet-svg .screen { fill: #374151; }
+.tablet-svg .crack {
+fill: none;
+stroke: #f87171;
+stroke-width: 3;
+stroke-linecap: round;
+}
+
+/* --- Helper Classes --- */
+.delay-1s { animation-delay: 1s; }
+.delay-2s { animation-delay: 2s; }
+.delay-3s { animation-delay: 3s; }
+
+/* Force animations to stay at their final state */
+.pop, .drift, .fade-in {
+animation-fill-mode: forwards;
+}
+</style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-center p-10">
+
+<div class="scene-container bg-gray-800">
+
+<!-- Scene 1: Title (Duration: 3s) -->
+<div id="scene-1" class="scene active bg-blue-900 bg-opacity-50" data-duration="3000">
+<div class="typewriter">
+<h1 class="text-4xl md:text-5xl font-bold">AI Tablet Defect Detection</h1>
+</div>
+</div>
+
+<!-- Scene 2: The Problem (Duration: 4s) -->
+<div id="scene-2" class="scene" data-duration="4000">
+<!-- Cracked Tablet SVG -->
+<svg class="tablet-svg pop" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+<!-- Crack lines -->
+<path class="crack" d="M 20,20 L 80,130" />
+<path class="crack" d="M 50,20 L 30,70 L 80, 80" />
+<path class="crack" d="M 70,25 L 40,90 L 70,125" />
+</svg>
+
+<!-- Warning Icon -->
+<svg class="w-16 h-16 text-red-500 absolute top-1/4 right-1/3 pop delay-1s" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+
+<h2 class="text-2xl mt-4 drift delay-1s">Manufacturing defects are costly and slow.</h2>
+</div>
+
+<!-- Scene 3: The Solution (Conveyor) (Duration: 6s) -->
+<div id="scene-3" class="scene justify-end" data-duration="6000">
+<!-- Conveyor Belt -->
+<div class="w-full h-24 bg-gray-600 border-t-4 border-b-4 border-gray-500 relative">
+<!-- Good Tablet 1 -->
+<svg class="tablet-svg conveyor-tablet" style="bottom: 25px;" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+</svg>
+<!-- Good Tablet 2 -->
+<svg class="tablet-svg conveyor-tablet" style="bottom: 25px; animation-delay: 1.5s;" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+</svg>
+<!-- Good Tablet 3 -->
+<svg class="tablet-svg conveyor-tablet" style="bottom: 25px; animation-delay: 3s;" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+</svg>
+</div>
+<h2 class="text-3xl font-bold absolute top-1/4 fade-in">Introducing AI-Powered Inspection</h2>
+</div>
+
+<!-- Scene 4: AI Scan (Good) (Duration: 5s) -->
+<div id="scene-4" class="scene justify-end" data-duration="5000">
+<h2 class="text-2xl absolute top-20 fade-in">AI System Scanning...</h2>
+
+<!-- Scanner Line -->
+<div class="w-1.5 h-full bg-green-400 absolute left-1/2 -translate-x-1/2" style="animation: pulse-green 1s infinite;"></div>
+
+<!-- Good Tablet -->
+<div class="absolute w-full h-full">
+<svg class="tablet-svg conveyor-tablet" style="bottom: 100px; animation-duration: 5s;" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+</svg>
+</div>
+
+<!-- Checkmark -->
+<svg class="w-32 h-32 text-green-400 absolute pop" style="animation-delay: 2.2s;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+
+<!-- Conveyor Belt -->
+<div class="w-full h-24 bg-gray-600 border-t-4 border-b-4 border-gray-500 absolute bottom-0"></div>
+</div>
+
+<!-- Scene 5: AI Scan (Defect) (Duration: 5s) -->
+<div id="scene-5" class="scene justify-end" data-duration="5000">
+<h2 class="text-2xl absolute top-20 fade-in font-bold text-red-500">DEFECT DETECTED!</h2>
+
+<!-- Scanner Line -->
+<div class="w-1.5 h-full bg-red-500 absolute left-1/2 -translate-x-1/2" style="animation: pulse-red 1s infinite;"></div>
+
+<!-- Cracked Tablet -->
+<div class="absolute w-full h-full">
+<svg class="tablet-svg conveyor-tablet" style="bottom: 100px; animation-duration: 5s;" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+<path class="crack" d="M 20,20 L 80,130" />
+<path class="crack" d="M 50,20 L 30,70 L 80, 80" />
+</svg>
+</div>
+
+<!-- Red X -->
+<svg class="w-32 h-32 text-red-500 absolute pop" style="animation-delay: 2.2s;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+
+<!-- Conveyor Belt -->
+<div class="w-full h-24 bg-gray-600 border-t-4 border-b-4 border-gray-500 absolute bottom-0"></div>
+</div>
+
+<!-- Scene 6: Sorting (Duration: 4s) -->
+<div id="scene-6" class="scene" data-duration="4000">
+<div class="w-full flex justify-around">
+<!-- Approved Side -->
+<div class="text-center">
+<h2 class="text-3xl font-bold text-green-400 drift">APPROVED</h2>
+<svg class="w-20 h-20 text-green-400 mx-auto mt-4 drift delay-1s" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+</svg>
+<svg class="tablet-svg mt-4 drift delay-2s" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+</svg>
+</div>
+<!-- Rejected Side -->
+<div class="text-center">
+<h2 class="text-3xl font-bold text-red-500 drift">REJECTED</h2>
+<svg class="w-20 h-20 text-red-500 mx-auto mt-4 drift delay-1s" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+</svg>
+<svg class="tablet-svg mt-4 drift delay-2s" viewBox="0 0 100 150">
+<rect class="body" x="2" y="2" width="96" height="146" rx="10"/>
+<rect class="screen" x="15" y="15" width="70" height="120" rx="5"/>
+<path class="crack" d="M 20,20 L 80,130" />
+</svg>
+</div>
+</div>
+</div>
+
+<!-- Scene 7: Final Screen (Duration: 3s) -->
+<div id="scene-7" class="scene" data-duration="3000">
+<h2 class="text-4xl font-bold fade-in">Smarter Quality.</h2>
+<h2 class="text-4xl font-bold fade-in delay-1s">Faster Production.</h2>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const scenes = document.querySelectorAll('.scene');
+let currentScene = 0;
+
+function playNextScene() {
+// Hide the current scene
+scenes[currentScene].classList.remove('active');
+
+// Move to the next scene, or loop to the beginning
+currentScene = (currentScene + 1) % scenes.length;
+
+// Get the duration for the new scene
+const duration = parseInt(scenes[currentScene].getAttribute('data-duration'), 10) || 3000;
+
+// Show the new scene
+scenes[currentScene].classList.add('active');
+
+// --- Reset animations ---
+// We need to remove and re-add animated elements to replay their animations
+const animatedElements = scenes[currentScene].querySelectorAll('.pop, .drift, .fade-in, .typewriter h1, .conveyor-tablet');
+animatedElements.forEach(el => {
+// Clone the element to restart its CSS animation
+const newEl = el.cloneNode(true);
+el.parentNode.replaceChild(newEl, el);
+});
+
+
+// Set a timeout to play the *next* scene after this one finishes
+setTimeout(playNextScene, duration);
+}
+
+// Start the "video"
+const firstSceneDuration = parseInt(scenes[0].getAttribute('data-duration'), 10) || 3000;
+setTimeout(playNextScene, firstSceneDuration);
+});
+</script>
+</body>
+</html>
